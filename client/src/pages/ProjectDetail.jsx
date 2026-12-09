@@ -3,6 +3,7 @@ import { useProfile } from '../context/ProfileContext.jsx';
 import { Icon } from '../components/Icons.jsx';
 import Reveal from '../components/Reveal.jsx';
 import NotFound from './NotFound.jsx';
+import { asset } from '../utils.js';
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -44,7 +45,7 @@ export default function ProjectDetail() {
       {project.image && (
         <Reveal className="detail-shot">
           <div className="code-card__bar"><span /><span /><span /></div>
-          <img src={project.image} alt={`Screenshot of ${project.title}`} />
+          <img src={asset(project.image)} alt={`Screenshot of ${project.title}`} />
         </Reveal>
       )}
 

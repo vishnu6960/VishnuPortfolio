@@ -3,6 +3,7 @@ import { useProfile } from '../context/ProfileContext.jsx';
 import { Icon } from '../components/Icons.jsx';
 import Reveal from '../components/Reveal.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
+import { asset } from '../utils.js';
 
 const CORE = ['JavaScript', 'TypeScript', 'React.js', 'Node.js', 'Express.js', 'SharePoint Online', 'SPFx', 'REST APIs', 'MongoDB', 'SQL', 'Redux', 'Azure (learning)'];
 
@@ -41,7 +42,7 @@ export default function Home() {
 
         <div className="hero__visual">
           <div className="portrait">
-            <img src={profile.photo} alt={`Portrait of ${profile.name}`} className="portrait__img" />
+            <img src={asset(profile.photo)} alt={`Portrait of ${profile.name}`} className="portrait__img" />
             <div className="portrait__chip portrait__chip--top" aria-hidden="true">
               <Icon name="code" size={16} /> JavaScript · React · Node.js
             </div>

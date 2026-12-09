@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { Icon } from './Icons.jsx';
+import { asset } from '../utils.js';
 
 export default function ProjectCard({ project }) {
   return (
     <Link to={`/projects/${project.slug}`} className="card project-card">
       {project.image ? (
         <div className="project-card__media">
-          <img src={project.image} alt={`Screenshot of ${project.title}`} loading="lazy" />
+          <img src={asset(project.image)} alt={`Screenshot of ${project.title}`} loading="lazy" />
           {project.liveUrl && <span className="project-card__live">Live demo</span>}
         </div>
       ) : (

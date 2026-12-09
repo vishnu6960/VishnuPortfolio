@@ -64,4 +64,12 @@ npm run build         # builds client/dist
 npm start             # Express serves the API and the built site on :5000
 ```
 
-To update content, edit `server/data/profile.js` — no front-end changes needed.
+To update content, edit `server/data/profile.js` (the React app bundles it at build time, and the API serves the same file).
+
+## Deploy to GitHub Pages
+
+`.github/workflows/deploy.yml` builds the React app and publishes it on every push to `main`.
+
+1. One-time setup: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main`. The site goes live at `https://<user>.github.io/<repo>/`.
+3. GitHub Pages has no Node server, so the contact form there posts to [FormSubmit](https://formsubmit.co). The first message triggers an activation email to the inbox. Click **Activate** once, and later messages are forwarded automatically.

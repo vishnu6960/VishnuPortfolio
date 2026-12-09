@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useProfile } from '../context/ProfileContext.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import { Icon } from '../components/Icons.jsx';
+import { CONTACT_URL } from '../utils.js';
 
 const EMPTY = { name: '', email: '', subject: '', message: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -34,19 +35,29 @@ export default function Contact() {
 
     setStatus({ state: 'sending', text: '' });
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(CONTACT_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(values)
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        // _subject/_template are used by FormSubmit on GitHub Pages; the Express API ignores them.
+        body: JSON.stringify({
+          ...values,
+          _subject: 'Portfolio: ' + (values.subject || 'New message'),
+          _template: 'table',
+          _replyto: values.email
+        })
       });
-      const data = await res.json();
-      if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      const sent = res.ok && (data.ok === true || data.success === true || data.success === 'true');
+      if (!sent) {
         setErrors(data.errors || {});
-        setStatus({ state: 'error', text: data.errors?.form || 'Please fix the highlighted fields.' });
+        setStatus({
+          state: 'error',
+          text: data.errors?.form || (data.errors ? 'Please fix the highlighted fields.' : `Sorry, the message couldn’t be sent. Please email me at ${profile.email}.`)
+        });
         return;
       }
       setValues(EMPTY);
-      setStatus({ state: 'success', text: data.message });
+      setStatus({ state: 'success', text: 'Thanks! Your message has been sent. I’ll get back to you soon.' });
     } catch {
       setStatus({ state: 'error', text: 'Network error. Please email me directly instead.' });
     }

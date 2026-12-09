@@ -1,26 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { createContext, useContext } from 'react';
+// Content is bundled at build time from the same file the Express API serves,
+// so the site also works on static hosting such as GitHub Pages.
+import { profile } from '../../../server/data/profile.js';
 
 const ProfileContext = createContext(null);
 
 export function ProfileProvider({ children }) {
-  const [state, setState] = useState({ profile: null, loading: true, error: null });
-
-  const load = useCallback(async () => {
-    setState({ profile: null, loading: true, error: null });
-    try {
-      const res = await fetch('/api/profile');
-      if (!res.ok) throw new Error(`Request failed (${res.status})`);
-      setState({ profile: await res.json(), loading: false, error: null });
-    } catch (err) {
-      setState({ profile: null, loading: false, error: err.message });
-    }
-  }, []);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  return <ProfileContext.Provider value={{ ...state, reload: load }}>{children}</ProfileContext.Provider>;
+  return <ProfileContext.Provider value={{ profile }}>{children}</ProfileContext.Provider>;
 }
 
 export function useProfile() {
